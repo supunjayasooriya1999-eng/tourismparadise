@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walawa Tourist Paradise | Sri Lanka</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-green: #1b4332;
+            --accent-gold: #ffc300;
+            --light-bg: #f8f9fa;
+            --dark-text: #1d3557;
+            --map-blue: #0077b6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; color: var(--dark-text); line-height: 1.6; background: #fff; overflow-x: hidden; }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 5%;
+            background: rgba(255, 255, 255, 0.98);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        /* Logo Container Styling */
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .auth-logos {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .auth-logos img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+        
+        /* New vertical wrapper for text */
+        .logo-wrapper {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo { 
+            font-size: 1.4rem; 
+            font-weight: 700; 
+            color: var(--primary-green); 
+            letter-spacing: 1px; 
+            line-height: 1; /* Tightened for sub-text */
+        }
+        .logo span { color: var(--accent-gold); }
+
+        .sub-logo {
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--dark-text);
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+            opacity: 0.8;
+        }
+
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 25px; }
+        nav ul li a { text-decoration: none; color: var(--dark-text); font-weight: 500; transition: 0.3s; }
+        nav ul li a:hover { color: var(--accent-gold); }
+
+        /* Animated Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://www.talesofceylon.com/wp-content/uploads/2020/10/Minneriya-National-Park-scaled.jpg?q=80&w=2070&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+        .hero h1 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 4.5rem; 
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            animation: floating 3.5s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        .hero p { font-size: 1.3rem; margin-bottom: 30px; font-weight: 300; }
+
+        /* Buttons */
+        .btn {
+            background: var(--accent-gold);
+            color: #000;
+            padding: 16px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+        .btn:hover { background: #fff; transform: scale(1.05); }
+
+        .btn-map {
+            background: var(--map-blue);
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-top: 20px;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+        .btn-map:hover { background: #023e8a; animation: pulse 1s infinite; }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 119, 182, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 119, 182, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 119, 182, 0); }
+        }
+
+        /* Tourist Places Grid */
+        section { padding: 100px 10%; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--primary-green); margin-bottom: 10px; }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+        .card {
+            background: var(--light-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            transition: 0.4s;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .card img { width: 100%; height: 250px; object-fit: cover; }
+        .card-content { padding: 30px; flex-grow: 1; }
+        .card-content h3 { font-size: 1.5rem; margin-bottom: 15px; color: var(--primary-green); }
+
+        /* Booking Form */
+        .booking-section { background: var(--primary-green); color: white; border-radius: 30px; margin: 0 5%; padding: 60px 10%; }
+        .booking-section h2 { color: white; text-align: center; margin-bottom: 40px; font-family: 'Playfair Display', serif; font-size: 2.5rem; }
+        form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 800px; margin: 0 auto; }
+        input, select, textarea { padding: 15px; border-radius: 10px; border: none; width: 100%; font-family: inherit; }
+        .full-width { grid-column: span 2; }
+
+        footer { text-align: center; padding: 50px; background: #111; color: #888; margin-top: 80px; }
+        footer b { color: #fff; }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            form { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+            nav ul { display: none; }
+            .auth-logos img { height: 35px; }
+            .logo { font-size: 1rem; }
+            .sub-logo { font-size: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="brand-container">
+            <div class="auth-logos">
+                <img src="https://images.seeklogo.com/logo-png/21/1/sri-lanka-government-logo-png_seeklogo-213849.png" alt="Sri Lanka Emblem">
+                <img src="https://www.developmentaid.org/files/organizationLogos/mahaweli-authority-of-sri-lanka-masl-157934.jpg" alt="Mahaweli Authority">
+            </div>
+            <div class="logo-wrapper">
+                <div class="logo">Walawa<span>Paradise</span></div>
+                <div class="sub-logo">Mahaweli Authority of Sri Lanka</div>
+            </div>
+        </div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#booking">Book Paradise</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero" id="home">
+        <h1 data-aos="zoom-out" data-aos-duration="1500">Walawa Tourist Paradise</h1>
+        <p data-aos="fade-up" data-aos-delay="400">Discover the breathtaking wildlife and scenic beauty of the Walawa basin.</p>
+        <div data-aos="fade-up" data-aos-delay="600">
+            <a href="#booking" class="btn">Start Your Adventure</a>
+        </div>
+    </div>
+
+    <section id="destinations">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Paradise Destinations</h2>
+            <p>Explore the most iconic locations in the region</p>
+        </div>
+  
+       <div class="grid">
+            <div class="card" data-aos="fade-up" data-aos-delay="100">
+                <img src="https://adaderanaenglish.s3.amazonaws.com/1526568947-udawalawe-reservoir-dam-5.jpg?auto=format&fit=crop&w=600" alt="Udawalawe Reservoir">
+                <div class="card-content">
+                    <h3>Udawalawe Reservoir</h3>
+                    <p>Udawalawe Reservoir, built on the Walawe River, spans 8,400 acres and supports irrigation. It also generates 5.4 MW through hydroelectric power plants.</p>
+                    <a href="https://maps.app.goo.gl/TF4yFxkMYXP1pkot7" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="300">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhL6Bs6udcCcGpJHqUm1hpCpFtou684yyrWA&s?auto=format&fit=crop&w=600" alt="Empilipitiya Chandrika Wewa">
+                <div class="card-content">
+                    <h3>Empilipitiya Chandrika Wewa</h3>
+                    <p>Chandrika Lake is a beautiful man-made lake located in Embilipitiya, in the Sabaragamuwa Province of southern Sri Lanka.</p>
+                    <a href="" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+   	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/pw/AM-JKLXU4mPLwFu-XbSo8WE6OPkDZxG6Qc-LdnhGvwkjjKnUZBIOQomu-4p9AkwJUUndi9spuVGwj_D1O5ALSq4S7hGGNXh5PeBWr39Jg5xMdce3h_Sg3u4Z888YqmOvGGox2ImWQBurED2Y2zPpiTEF4cJadQ=w702-h697-no?authuser=1?auto=format&fit=crop&w=600" alt="Samanala wewa">
+                <div class="card-content">
+                    <h3>Samanala wewa</h3>
+                    <p>Nature's own spa. These natural hot water springs are perfect for a relaxing dip after a long safari day.</p>
+                    <a href="https://www.google.com/maps/search/Madunagala+Hot+Water+Springs" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+   	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2pSIAryXfY52T9C9VGu60seX-eDTL5YEukw&s?auto=format&fit=crop&w=600" alt="kiriibban wawe">
+                <div class="card-content">
+                    <h3>kiriibban wawe</h3>
+                    <p>Kiriibban Wewa is located in Moneragala District is a district of the Uva Province of Sri Lanka. It is one of the 1655 lakes in Sri Lanka.</p>
+                    <a href="https://maps.app.goo.gl/1Uau9z9frY7fArHf8" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+  	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwerI3LMlK9E1QuyHMOclu3OK5pm9lgP8EmeQlDkOV2aLfD1lORhIBHm9u21txLcrpduqrrFdAitfHwgDuqaYov4Aw4y2g0ha7HdyVLBON4Sqjs7BXhsEdYO2W1WL8sjmVI0TTyhk=w408-h908-k-no?auto=format&fit=crop&w=600" alt="Urusita Wewa">
+                <div class="card-content">
+                    <h3>Urusita Wewa</h3>
+                    <p>Urusita Tank sluice gate is in the Mahagama village in Wellawaya District Secretariat Division of the Moneragala District of the Uva Province.</p>
+                    <a href="https://maps.app.goo.gl/5KpFJJGYG8q4bRcJ9" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+  	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://thumbs.dreamstime.com/b/ridiyagama-lake-sri-lanka-beautiful-view-traditional-fishing-boats-255501354.jpg?auto=format&fit=crop&w=600" alt="Ridiyagama Wewa">
+                <div class="card-content">
+                    <h3>Ridiyagama Wewa</h3>
+                    <p>Ridiyagama Wewa is a reservoir situated in Ridiyagama village in Hambantota District, Sri Lanka.</p>
+                    <a href="https://maps.app.goo.gl/hYhUsKJDjjZAKnQJ9" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+  	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweo2M1TSTuV-Ksxs4Ym4uZImo384X4oe1Srf4rcmYcjc4PjCHkLFKzmjaWE3Ck3Xap0FMGQknlpmJjdZqaNIcJ4TEnBUaDFXkFienf_HY1JhhxwfVwoU7mCsiTOvtcIx92p6yjJc=w408-h306-k-no?auto=format&fit=crop&w=600" alt="Habaralu Wewa Reservoir">
+                <div class="card-content">
+                    <h3>Habaralu Wewa Reservoir</h3>
+                    <p>Habaralu Wewa is a Lake located in Sri Lanka. It is one of the 1655 lakes in Sri Lanka. Address of Habaralu Wewa is Sri Lanka.</p>
+                    <a href="https://maps.app.goo.gl/ZwZ71L9PKicXvbMN9" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+  	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2iRTY_Egw7daeLXftmnCxtoa4Wg51EOkhRA&s?auto=format&fit=crop&w=600" alt="Katupila Wewa">
+                <div class="card-content">
+                    <h3>Katupila Wewa</h3>
+                    <p>Udawalla Katupila Lake is a beautiful and picturesque lake in Sri Lanka. It is a safe place for swimming, water sports, and family fun.</p>
+                    <a href="https://maps.app.goo.gl/qxCH9ReJFVKdUPeP7" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+
+  	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://i0.wp.com/amazinglanka.com/wp/wp-content/uploads/2024/06/liyangastota-01.jpg?fit=1280%2C720&ssl=1?auto=format&fit=crop&w=600" alt="Liyangastota Anicut">
+                <div class="card-content">
+                    <h3>Liyangastota Anicut</h3>
+                    <p>Liyangastota Amuna (which was called Liyangahatota Amuna during British times) is an Anicut built by the British across the Walawe Ganga River lying close to the Barawakumbuka Interchange which leads to Nonangama on the Southern Expressway.</p>
+                    <a href="https://maps.app.goo.gl/o6PQe5sBiQqDZP9V8" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://duqjpivknq39s.cloudfront.net/2019/03/800x750-27.jpg?auto=format&fit=crop&w=600" alt="Udawalawe National Park">
+                <div class="card-content">
+                    <h3>Udawalawe National Park</h3>
+                    <p>Udawalawe Park is a home to over 400 wild elephants which are permanent residents and so the concentration is quite high.</p>
+                    <a href="https://maps.app.goo.gl/unLh3fVHae9qW25J9" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwepz-YkwZfwf38o88izTGt1mPHldEV67a7VUFc_0R93D_53v8tchuOIZAZsdAQrXg5fjb7RzDMe3siWUuVzJPuEC1aF40cpF1tUU7pXgXd-tRUe6Qnvvk-DvBtzuld8fx4NIBIKa0Q=w408-h270-k-no?auto=format&fit=crop&w=600" alt="Sinharaja Rain forest">
+                <div class="card-content">
+                    <h3>Sinharaja Rain forest</h3>
+                    <p>Sinharaja Forest Reserve is a forest reserve and a biodiversity hotspot in Sri Lanka. It is of international significance and has been designated a Biosphere Reserve and World Heritage Site by UNESCO.</p>
+                    <a href="https://maps.app.goo.gl/bCKTpSEYKnYUatidA" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://ceylontoday.lk/wp-content/uploads/2022/11/3-15-696x522.jpg?auto=format&fit=crop&w=600" alt="Lunugamvehera National Park">
+                <div class="card-content">
+                    <h3>Lunugamvehera National Park</h3>
+                    <p>By visiting here you could observe Wild Elephant, Wild Boar, Leopard, Wild Buffalo, Crocodiles, Spotted Deer, Rabbits, Peacock and variety of Birds.</p>
+                    <a href="https://maps.app.goo.gl/3g9ys2jwyokRetKF8" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://www.attractionsinsrilanka.com/wp-content/uploads/2019/07/Yala-National-Park-1.jpg?auto=format&fit=crop&w=600" alt="Yala National Park">
+                <div class="card-content">
+                    <h3>Yala National Park</h3>
+                    <p>Yala National Park is a national park in Sri Lanka, bordering the Indian Ocean and covering 979 km2.</p>
+                    <a href="https://maps.app.goo.gl/64qFyQ7pnCJYxVWA9" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://i0.wp.com/amazinglanka.com/wp/wp-content/uploads/2014/09/ambalanthota-048.jpg?ssl=1?auto=format&fit=crop&w=600" alt="Ussangoda National Park">
+                <div class="card-content">
+                    <h3>Ussangoda National Park</h3>
+                    <p>Ussangoda National Park is a Sri Lankan national park and designated archaeological site, situated on the Colombo – Kataragama road near Ambalantota – Nonagama Junction in Hambantota District.</p>
+                    <a href="https://maps.app.goo.gl/X7Fh5KNiNpznq4by6" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://w0.peakpx.com/wallpaper/20/131/HD-wallpaper-waterfall-balangoda-beauty-duvili-ella-nature-sri-lanka-travel-visit-sri-lanka.jpg?auto=format&fit=crop&w=600" alt="Duwili Ella">
+                <div class="card-content">
+                    <h3>Duwili Ella </h3>
+                    <p>Duvili Ella is a waterfall in Ratnapura District, Sri Lanka. It is located in Thanjantenna village, which is about 4 km (2.5 mi) away from Balangoda.</p>
+                    <a href="https://maps.app.goo.gl/2Wi573yNrye6qAsJA" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://silverwingslanka.wordpress.com/wp-content/uploads/2018/06/image01310.jpg?auto=format&fit=crop&w=600" alt="Madunagala Hot Springs">
+                <div class="card-content">
+                    <h3>Madunagala Hot Springs</h3>
+                    <p>Madunagala is famous for hot water springs. It is a beautiful creation of nature situated in Madunagala hermitage in the Hambantota district.</p>
+                    <a href="https://maps.app.goo.gl/nqhnrXRLZJAY7w3XA" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRi_LAqsY91XyFrR5EUQLgmO-T0U7xFmX0JFg&s?q=tbn:ANd9GcRyIksksJ1U88Jg_ldIv6yJZde4upoQtn94JA&s?auto=format&fit=crop&w=600" alt="Suriyakanda">
+                <div class="card-content">
+                    <h3>Suriyakanda</h3>
+                    <p>Explore the great outdoors at Suriyakanda Forest Reserve, a lovely green space in Suriyakanda. You can enjoy the restaurants while in the area.</p>
+                    <a href="https://maps.app.goo.gl/TDphVbQdgmZAejUWA" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://srilankatravelpages.com/wp-content/uploads/2021/09/Waulpane-limestone-cave.jpg?auto=format&fit=crop&w=600" alt="Wavulpane Limestone Cave">
+                <div class="card-content">
+                    <h3>Wavulpane Limestone Cave</h3>
+                    <p>Wavulpane Limestone Cave is situated at a valley with acclivities belonging to Buluthota hills in Rakwana range of mountains at north-east of Embilipitiya town.</p>
+                    <a href="https://maps.app.goo.gl/DDSQ9JdMTof4LEPW9" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://i0.wp.com/amazinglanka.com/wp/wp-content/uploads/2015/05/DSCF1539.jpg?ssl=1?auto=format&fit=crop&w=600" alt="Udawalawe Elephant Transit Home">
+                <div class="card-content">
+                    <h3>Udawalawe Elephant Transit Home</h3>
+                    <p>The Elephant Transit Home exists for the primary objective of rehabilitating orphaned elephant calves before releasing them.</p>
+                    <a href="https://maps.app.goo.gl/X7ggc9sdu7b2kR8X7" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwepEmSPxXpNHTepo_HSTmlBYcIMazzYHqVDFD4YS4hSYtzRgWyTmq1XhGwB2z3ktZrl5vUKLPRJWT6VTPItBMOXM6lLQ_o8Tv2cjfRVrpQ0IHvWhMCqD9jprM5gP6UJRHXvNJCh1qSpmi6sw=w408-h306-k-no?auto=format&fit=crop&w=600" alt="Birds park Hambantota">
+                <div class="card-content">
+                    <h3>Birds park Hambantota</h3>
+                    <p>Birds Park is a home to endemic and exotic birds with over 180 varieties and around 3200 birds. The park which is located in the Southern part of the island expands on a landscape of 35 acres dedicated for bird enthusiast and for those who study ornithology.</p>
+                    <a href="https://maps.app.goo.gl/YzBjRwzANiEC9dmg6" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://www.lovesrilanka.org/wp-content/uploads/2020/06/LSL_B2_Mirijjawila-Botanical-Gardens_1920x700.jpg?auto=format&fit=crop&w=600" alt="Dry Zone Botanical Garden">
+                <div class="card-content">
+                    <h3>Dry Zone Botanical Garden</h3>
+                    <p>This is the first and only dry zone botanical garden in Sri Lanka. It consists total of 300 acres and presently only 180 acres are developed.</p>
+                    <a href="https://maps.app.goo.gl/egNnxJx8ovRRLNN19" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://www.attractionsinsrilanka.com/wp-content/uploads/2020/06/Tangalle-Beach.jpg?auto=format&fit=crop&w=600" alt="Tangalle Beach">
+                <div class="card-content">
+                    <h3>Tangalle Beach</h3>
+                    <p>Easily one of the beach beaches in Sri Lanka is Silent Beach in Tangalle. Both Goyambokka Beach and Silent Beach had resorts on them but they were still lovely.</p>
+                    <a href="https://maps.app.goo.gl/1gyotJgHZMioKcnV8" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweqPLwvSnpB_YQTKuLOKBJD_duXc2K7lq9u3D1DtYCU1soGwoBAo8Ht_oa7hwDopjgfB4nk8lalvsMjZutmuhvmvQ96oo6C3h5MzqVOd75g_d0VOg8_OGK6N8cI3UeNrKM20ETiYyg=w408-h272-k-no?auto=format&fit=crop&w=600" alt="Nonpareil Estate">
+                <div class="card-content">
+                    <h3>Nonpareil Estate</h3>
+                    <p>Nonpareil Estate is a scenic estate which is situated along Nonpareil Estate Road in Belihuloya. The famous and amazing  Nonpareil Estate Falls is also located along this route.</p>
+                    <a href="https://maps.app.goo.gl/6r1qsugT1RTjnrJh6" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweoelNcn69mH2QlJAcZ5qGpxq4UdSpeabYptP_EOCZ52L7CdqaY9fK10tFeYia8kflDoK6klY660aTCnTyxByvHdnKEzN6mCvIs6u1XxbEDz0PyhirHVHxPmO4-MbpVA4o2O5y50HA=w408-h271-k-no?auto=format&fit=crop&w=600" alt="Pahanthudawa Waterfall">
+                <div class="card-content">
+                    <h3>Pahanthudawa Waterfall</h3>
+                    <p>This is the last one of a series of waterfalls created by Belihul Oya before it streams into Samanala wewa Reservoir.</p>
+                    <a href="https://maps.app.goo.gl/zBTWF6QKftU2smTq9" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweqA9Z9xTNpgcO0mcWTQvBJq67K7mM65zpV3SVFtSlCKJD8KgtpyVzTRGb9JR5ST1zb3GbsjVAG63tci3lvfbqshOmUmruRB-ScCyX9VD0IQbC-9JwEMsDJSR0VfT9Yz-CJ8yKeXvt4lTuQ=w408-h306-k-no?auto=format&fit=crop&w=600" alt="Masimbula Ella Falls">
+                <div class="card-content">
+                    <h3>Masimbula Ella Falls</h3>
+                    <p>This fall is in Ratnapura Godakawela PS in Masibmbula village. The fall could be reached by travelling for about 3km along the Rakwana Road, situated in close proximity to Gokadawala Kularatne School.</p>
+                    <a href="https://maps.app.goo.gl/w5vGoFYpEeZcouLU6" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweoDOL8St4Zb8uMqE0lCUrVcXno095VDk3NoDB0f3RzgBRjkA_3SEgYMV6yPoOtDuopPeoYhz-uyxAtYcdjTtEoWdYYQ-rnoLw5Ox_F4LGbiThnhb6ItiCKG6ln6ia1l8GbbRTGqGQ=w408-h613-k-no?auto=format&fit=crop&w=600" alt="Handapan Ella Falls">
+                <div class="card-content">
+                    <h3>Handapan Ella Falls</h3>
+                    <p>The Handapan Ella Falls (23m in height), springs from the 1230m-high Handapan Ella Valley and is the starting point of the Rakwana River.</p>
+                    <a href="https://maps.app.goo.gl/wayNZYjYoR3mvBH6A" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://themanduls.com/wp-content/uploads/2024/04/Diyaluma-Falls-18-scaled.jpg?auto=format&fit=crop&w=600" alt="Diyavini Ella Falls">
+                <div class="card-content">
+                    <h3>Diyavini Ella Falls</h3>
+                    <p>Located in a jungle 8km east of Balangoda and south of Vikiliya, the Diyavini Ella (Diyawini Ella) waterfall stands tall at 60 meters high.</p>
+                    <a href="https://maps.app.goo.gl/99wSZMATmAJ5xNnCA" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweq5EVSLscYYLeVsV71bUB7UxpvPKrh2qBguGzQQHfP1JmtU-KD9jtCPgh48s7OjXFl-YD2o-4Gj3Z6F_dYTA-_d2KKqu9uOJmdJWRrT635YL7rw5Lt7eQM1kKtH-MdrrNyA6oHB=w408-h408-k-no?auto=format&fit=crop&w=600" alt="Nonpareil Estate Falls">
+                <div class="card-content">
+                    <h3>Nonpareil Estate Falls</h3>
+                    <p>Nonpareil Estate Waterfall is a stunning 40 meter high waterfall inside the Nonpareil Estate which leads to Horton Plains in Ratnapura District.</p>
+                    <a href="https://maps.app.goo.gl/gVcfwTyMNowMYV6a8" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweo0s4m7iJtzCKJVbwEqc9KtR7RwEEy7qHhyr9t31bBX89ODwmDh-2FMCIVEOAh30AzyKwfZzJRKKHg4vuAN3e_hcaQ1XHaST5aIcE8TpIePqLOY07wHbhAeRz_pMNUJYVxoGudu=w408-h408-k-no?auto=format&fit=crop&w=600" alt="Surathali Ella">
+                <div class="card-content">
+                    <h3>Surathali Ella</h3>
+                    <p>Surathali Ella Falls is 60m in height, 2m wide and made up of three segments. It is named after a film that was shot in the area.</p>
+                    <a href="https://maps.app.goo.gl/YjVFhbuu2wTqJoHA9" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweoJfJaDcCeHqyIAcLPC4xJlaFOv-hU3zve_UZdhOTZbDYBh5Za6FvX8CJ_4ruDnDeYqyGBIfU3I7qcwsxrZlTB0_M2Uq1ChLciAqceu41sDI5pFgwr05ID3_DKMMbo7SxDPplvv=w408-h408-k-no?auto=format&fit=crop&w=600" alt="Duwili Ella">
+                <div class="card-content">
+                    <h3>Duwili Ella</h3>
+                    <p>Duvili Ella or Walawe Ganga East Falls is a waterfall in Ratnapura District, Sri Lanka. It is located in Thanjantenna village, which is about 4 km (2.5 mi) away from Balangoda.</p>
+                    <a href="https://maps.app.goo.gl/sQbnKBmEie6ChoqQ6" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwep4S1tmNW0_20hQR3mMUOGWneY-YDl0ln9ZoNE2qGSZHN4yZGTrCV2AMjGfvpI2a_-xMx5KYUq8lverBcY5_gDOQa9BxpStPudxPSb5y8BqDyaBjkjYZt239vsLSvZA-HnjHAphPw=w408-h306-k-no?auto=format&fit=crop&w=600" alt="Bataatha Agro Technology and Tourism Park">
+                <div class="card-content">
+                    <h3>Bataatha Agro Technology and Tourism Park</h3>
+                    <p>Chamal Rajapaksha Agro Technology and Tourism Park, Bataatha. Agrotechnology Park in Bataatha was established in 2008 located to southern province, Sri Lanka.</p>
+                    <a href="https://maps.app.goo.gl/CGU866W3wHqG6j7S8" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweo_NB7GUZOq0UDgOX4wn0Sp_kJDh7pYggPYz3dw_sWEWCfbxMUDf-6aMwy5EH1sCsyVLebUSOOot5UOuBX4OpuANCoe305TmNEjwhdeCVEIbLYc0VtoJRwDN7Dl3ZY4IazszO1x=w408-h544-k-no?auto=format&fit=crop&w=600" alt="Magampura Ruhuna Heritage Museum">
+                <div class="card-content">
+                    <h3>Magampura Ruhuna Heritage Museum</h3>
+                    <p>The Magampura Ruhunu Heritage Museum is home to a diverse range of artifacts and models. These exhibits provide insight into the prehistoric, historic, and archaeological contexts of southern Sri Lanka.</p>
+                    <a href="https://maps.app.goo.gl/Wko6jHYhvNGKVZfe8" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweohvzvTJoupbeBaKd5Kosud9s6YwLqtd-zp8qSLVpK_uZs77bdynjaQSYDKiAbkBT1Itc6NShlqUmmGqn2YP36fJn-Ny26YIyxhIlt2xaZ3KZuocZQ_seceJUiCUHj0RE-mjC2pRA=w408-h272-k-no?auto=format&fit=crop&w=600" alt="Mahinda Rajapaksa International Cricket Stadium">
+                <div class="card-content">
+                    <h3>Mahinda Rajapaksa International Cricket Stadium</h3>
+                    <p>Mahinda Rajapaksa International Cricket Stadium, also known as Sooriyawewa International Cricket Stadium, and abbreviately as MRIC Stadium, is an international cricket stadium in Sooriyawewa, Sri Lanka.</p>
+                    <a href="https://maps.app.goo.gl/JVQHuXPJGrKwjfw38" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweqQpZ0uPQW-WuOgFH01mZSqKE2XZJa3r6SgizxHODH31AXQr9XlEqf33P4rSL-wa38_lKBizXZc0sBDa08UtonSRut1ZYPBYT7gMN1LJyUlXQK9eNWFliz0i5biB5UeUxwTWCBugGSTUuNs=w408-h306-k-no?auto=format&fit=crop&w=600" alt="Weerawila Tissa Sanctuary">
+                <div class="card-content">
+                    <h3>Weerawila Tissa Sanctuary</h3>
+                    <p>The Weerawila sanctuary is located in Weerawila, Tissamaharama and is said to be one of the most picturesque locations in Sri Lanka and the perfect spot for bird watching.The speciality of this location is the extensive lakes that attract more than 400 species of birds to the area.</p>
+                    <a href="https://maps.app.goo.gl/yV8YCDZq16MRMM657" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweqj_3VJYoo675d7NhZL_psIy7mc-NojcDNWAhonYTGnA6ryGLsxcFEbyF3_eYlcKcmrfesqlqWRynpTr4snS_WfpvUqsiAdNFJLq7eV6wLmbXMT03aBztqhutKz-hI8c8rNJbSS=w427-h240-k-no?auto=format&fit=crop&w=600" alt="Lunu Mahalewya - Salt Hambantota">
+                <div class="card-content">
+                    <h3>Lunu Mahalewya - Salt Hambantota</h3>
+                    <p>Lanka Salt Limited is situated in Hambantota a rapidly developing yet a small town about 240 kilo meters from Colombo, the capital of Sri Lanka.</p>
+                    <a href="https://maps.app.goo.gl/aHRq31ZNmUYqbDeN7" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwepL1j4c8kGtyCTLc5ea3e-Z8sGK6zWwFtyNnlJSDX1Dwvi2d_mBnWboo0ZUcMpEPAEb7CWwm-fxMCqBxJ8hqD1pQlTPzieBnYab4ojXjU4p5uq5hCmDBovzocDVcMQ9Y97rKiJb=w408-h306-k-no?auto=format&fit=crop&w=600" alt="Mattala Rajapaksa International Airport">
+                <div class="card-content">
+                    <h3>Mattala Rajapaksa International Airport</h3>
+                    <p>Mattala Rajapaksa International Airport is an international airport serving southeast Sri Lanka. It is located in the town of Mattala, 18 km from Hambantota.</p>
+                    <a href="https://maps.app.goo.gl/v1nd3EexHVT9gvcP7" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwer0GFFqDwevn-pFmnkrU75dcVtQS_DlTq3NfnQEUhGe0czPsW6XVZ6QNkwcfUvNzkS2LZvt9kzv4JHdU6Ac4k5VfgSXff8_sxL0TT8K3ZDcJitcuOPTc2-odYJQ3lFuEt20tV1R=w426-h240-k-no?auto=format&fit=crop&w=600" alt="Hambantota International Port">
+                <div class="card-content">
+                    <h3>Hambantota International Port</h3>
+                    <p>The Hambantota International Port is a deep water port in Hambantota, Sri Lanka, notable for its 99-year lease to China Merchant Ports. Opened in 2010, it is Sri Lanka's second largest port, after Colombo. In 2020, the port handled 1.8 million tonnes of cargo. Construction of the port commenced in January 2008.</p>
+                    <a href="https://maps.app.goo.gl/5e33spLj5UBt7xtM8" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/p/AF1QipNHTWyYff3KffFeklssWIw9Go9P6HKtPMbT4jVQ=w426-h240-k-no?auto=format&fit=crop&w=600" alt="Sugarcane Research Institute Udawalawe">
+                <div class="card-content">
+                    <h3>Sugarcane Research Institute Udawalawe</h3>
+                    <p>The Sugarcane Research Instituteis a statutory body established by the Act of Parliament no.75 of 1981 for conducting research on cultivation and processing of sugarcane to cater to technical and technological needs for the development of the sugar industry of Sri Lanka, which, until 1981 was undertaken by the Research and Development Division of the Sri Lanka Sugar Corporation.".</p>
+                    <a href="https://maps.app.goo.gl/wnfd36XKeQT468Wo9" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/HambantotaWindFarm01.JPG?auto=format&fit=crop&w=600" alt="Hambantota Wind Power Plant">
+                <div class="card-content">
+                    <h3>Hambantota Wind Power Plant</h3>
+                    <p>The Hambantota Wind Farm was a wind farm in Hambantota, Sri Lanka, owned and operated by the state-run Ceylon Electricity Board.</p>
+                    <a href="https://maps.app.goo.gl/S4583mcVPSFh6rLk9" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweoYl6dAuJvNB9a1F9_lt7OixFXELv0Krs55KmhdhZW_AoUB6KmjttERGe69LDKKCrZSAtctL_k9WDg3_VslX9tE0vPLb45lQpEeAAMJYVnVY-ghZJ5rv4B53MrD3oT_ZXqQZGF4=w408-h306-k-no?auto=format&fit=crop&w=600" alt="Uduwalawa Fish Breeding Center">
+                <div class="card-content">
+                    <h3>Uduwalawa Fish Breeding Center</h3>
+                    <p>Udawalawa Carp Breeding Centre is a fish station located near Udawalawe Reservoir in Ratnapura District, Sri Lanka.</p>
+                    <a href="https://maps.app.goo.gl/7ZcoNgBA4JMA39e5A" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh5.googleusercontent.com/p/AF1QipPE9xvjRJTz19B5UJ4yvpkyvEs1qVCR-XKqmvBo=s550?auto=format&fit=crop&w=600" alt="Nonagama Kochchama Beach">
+                <div class="card-content">
+                    <h3>Nonagama Kochchama Beach</h3>
+                    <p>Kochchama Beach is located in the Indian ocean and ranks the 37th among 235 beaches of the Sri Lanka country. The distance to its main city - Colombo is 157 km. The center of Nonagama, the closest locality, is 1.6 km away.This sand beach extend.</p>
+                    <a href="https://maps.app.goo.gl/Dqes2hRNEwuLi6ax6" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://images.trvl-media.com/lodging/42000000/41510000/41501200/41501157/bc0c66e5.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill?auto=format&fit=crop&w=600" alt="Kahada Modara Beach">
+                <div class="card-content">
+                    <h3>Kahada Modara Beach</h3>
+                    <p>Kahadamoda beach is an isolated beach located in the Tangalle coast, the beach is less known but beautiful for its palm trees near the beach.</p>
+                    <a href="https://maps.app.goo.gl/ExGSTL5gBrenAxpt9" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwerOWRCUbrlTeEqzC3bQsBWnUX-kVIQoRAb7HVNGg1wwJKDkZalFXTvEjqcw4OdSLwSEpH0cY2xbPOnOfa9lhCVF2a53qqXs5BHRxS8KjYXJl87AoviACRmEaOVpzo-NLYFF5pGL0A=w408-h306-k-no?auto=format&fit=crop&w=600" alt="Goyambokka Beach">
+                <div class="card-content">
+                    <h3>Goyambokka Beach</h3>
+                    <p>Goyambokka Beach, located near Tangalle in Southern Sri Lanka, is a tranquil, golden-sand bay renowned for its pristine, uncrowded atmosphere.</p>
+                    <a href="https://maps.app.goo.gl/5Y2vxtNM3b1Qta3i9" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://cdn.lakpura.com/images/LK94009719-01-E.JPG?auto=format&fit=crop&w=600" alt="Rekawa Turtle Beach">
+                <div class="card-content">
+                    <h3>Rekawa Turtle Beach</h3>
+                    <p>You come to the conservation office in Rekawa around 7.30AM to 8PM where you receive a numbered ticket.</p>
+                    <a href="https://maps.app.goo.gl/sZAi3YBcb3RF4xHw7" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweoj7ZQx93jWOIfn7J3tA5lZSx1VLEyL-l9UBiQU3TxQTjfnW5g9QUN7W4n2yYFSx6Ey5b5XyPuRA6Y52G9Dx9m93814CIvhIjJ7MlwB-cuSyMwpozIe6cLTqPfZXcxzqhoaIjTG5w=w408-h543-k-no?auto=format&fit=crop&w=600" alt="Hummanaya">
+                <div class="card-content">
+                    <h3>Hummanaya</h3>
+                    <p>Hummanaya Blowhole is the only known blowhole in Sri Lanka and it is considered to be the second largest blowhole in the world.</p>
+                    <a href="https://maps.app.goo.gl/zrhxEp1kHTbun24K6" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://dcsb59fztkcs1.cloudfront.net/BLOG-CMS/blogImages/smxsyd9a03146392.jpg?auto=format&fit=crop&w=600" alt="Bundala National Park">
+                <div class="card-content">
+                    <h3>Bundala National Park</h3>
+                    <p>Bundala National Park is an internationally important wintering ground for migratory water birds in Sri Lanka. Bundala harbors 197 species of birds.</p>
+                    <a href="https://maps.app.goo.gl/EuC4jg75zQP7qb18A" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://thumbs.dreamstime.com/b/vegetable-market-stall-sri-lanka-kiri-vehera-ancient-stupa-situated-near-ruhunu-maha-kataragama-devalaya-temple-251334526.jpg?auto=format&fit=crop&w=600" alt="Kiri Vehera Ancient Stupa">
+                <div class="card-content">
+                    <h3>Kiri Vehera Ancient Stupa</h3>
+                    <p>Securing prominence as one of the more unique sacred monuments among the historical sites in Ruhuna, the Kiri Vehera is an ancient stupa believed to date back to 3rd century BC and built by King Mahasena, brother of King Devanampiyatissa.</p>
+                    <a href="https://maps.app.goo.gl/qsNz4uSAW5mfYqgM6" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://www.udawalawewildsafaritours.com/wp-content/uploads/2021/04/2092_Sankapala-Rajamaha-Viharaya-Pallebedda-2.jpg?auto=format&fit=crop&w=600" alt="Sri Sankapala Rajamaha Viharaya">
+                <div class="card-content">
+                    <h3>Sri Sankapala Rajamaha Viharaya</h3>
+                    <p>Sankapala Raja Maha Viharaya is situated near Pallebedda to the north of Embilipitiya, near the Ratnapura-Hambantota main road (A18). According to folk believes, Sankapala was the residence of Pussa Deva, one of the warriors of King Dutthagamani, who after the war received enlightenment as a monk.</p>
+                    <a href="https://maps.app.goo.gl/fiWsLqLL4Hqgky3QA" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://cdn.lakpura.com/images/LK94CCDBDF-02-E.JPG?auto=format&fit=crop&w=600" alt="Kuragala Ancient Buddhist Monastery">
+                <div class="card-content">
+                    <h3>Kuragala Ancient Buddhist Monastery</h3>
+                    <p>Kuragala is a pre-historic archaeological site consisting of an early human settlement during the late Pleistocene period and ruins of ancient Buddhist Cave temple complex, dating back to the 2nd century BC, in Balangoda, Sri Lanka.</p>
+                    <a href="https://maps.app.goo.gl/5rePYgAyKkdovQjj7" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwephUhh7gxF5mlywVjJS-nEa-deQ0IrzMvRXXAgn0d7Z30_ugUeW-jaS01tmg1pdWvaEdhE5C-3MNl4Hk5-l4ARVX9si_e2Q5reEf5_-Tll_gr48mZGHrKJ1fwkyYFJHFVjvtQ936M131T4=w408-h306-k-no?auto=format&fit=crop&w=600" alt="Budugala Raja Maha Viharaya">
+                <div class="card-content">
+                    <h3>Budugala Raja Maha Viharaya</h3>
+                    <p>The Budugala Rajamaha Viharaya in Rotumba is built utilizing number of natural rock caves on a rocky outcrop.</p>
+                    <a href="https://maps.app.goo.gl/xvshRt8tiF1TQXXi7" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweoK8H65oJTY6WnkxpS6j9s2AMwoUN891tjaUepKgH-AbrKGHipMsrF5JiltvYOMcUDkS9Gv68NK6eStifCmFQEUk5FF-PXKC_Byt3Px3F5rZCB6itQJoudh2u1b4mjN_OYkXuT2=w408-h306-k-no?" alt="Madunagala Aranya Senasanaya">
+                <div class="card-content">
+                    <h3>Madunagala Aranya Senasanaya</h3>
+                    <p>Madunagala Aranya Senasanaya is a serene and historic Buddhist forest monastery located near Sooriyawewa in the Hambantota District of Sri Lanka.</p>
+                    <a href="https://maps.app.goo.gl/YvDmSUUcrXTUjep58" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweraLNJwGbpyTb4_0zkHLbWnWiBKm2QiPE7Cfs56H5bRgd-It1KvZNwLP4-5FrNd3snHRa_C-Bp_j-nwdg9YgQC7Ow871Au0JH_N7hdf7nVsJiOsaxkK8sQUnNMJr2xW3E-vKonDhA=w408-h306-k-no?auto=format&fit=crop&w=600" alt="Thissamaharama Raja Maha Viharaya">
+                <div class="card-content">
+                    <h3>Thissamaharama Raja Maha Viharaya</h3>
+                    <p>The Tissamaharama Raja Maha Vihara is an ancient Buddhist temple in Tissamaharama, Southern Province of Sri Lanka. It was one of the four major Buddhist monasteries established in Sri Lanka, after the arrival of Arhant Mahinda Thera to the country.</p>
+                    <a href="https://www.google.com/maps/search/Madunagala+Hot+Water+Springs" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweoEpsfRouuIGfXupZDCP0bfVg5AfMltnx17sDF_Z9qO8R3HaIdCPcE6A5NWAwVgqPX_jNiVFSdsIac9VeotHhtdyl7gW1ME19OK6tBmKPWQ_wLQMSyr285zPXonvfjTvaJtZM5_=w408-h544-k-no?auto=format&fit=crop&w=600" alt="Kirinda Vihara Maha Devi Temple">
+                <div class="card-content">
+                    <h3>Kirinda Vihara Maha Devi Temple</h3>
+                    <p>It is believed that the Kirinda is the place where Princess Vihara Maha Devi landed after being set coastward.</p>
+                    <a href="https://maps.app.goo.gl/mcFztX5LjXiGyB7RA" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweorMbMWNEYvo-N1IzddjkerfyTEwq1_RsuR7VAUWBgjVrn9XomDyyoO0bDhBl_zX-T6ggcUQdEqK9dMHoCFK6i2yBlq7EbMv9SkinWZ5JtaPPd5k3aRrBih2NrqZfsfR37J06KU=w408-h306-k-no?auto=format&fit=crop&w=600" alt="Maduwanwela Walawwa">
+                <div class="card-content">
+                    <h3>Maduwanwela Walawwa</h3>
+                    <p>Maduwanwela Walawwa is a walawwa located in Ratnapura District, Sabaragamuwa Province, Sri Lanka. The Walawwa is in the town of Maduwanwela, which lies between Embilipitiya and Rakwana, approximately 207 km from Colombo.</p>
+                    <a href="https://maps.app.goo.gl/3dbkzT6E8Te345B68" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://i0.wp.com/amazinglanka.com/wp/wp-content/uploads/2018/03/hathagala-01.jpg?ssl=1?auto=format&fit=crop&w=600" alt="Hathagala Ancient Raja Maha Viharaya">
+                <div class="card-content">
+                    <h3>Hathagala Ancient Raja Maha Viharaya</h3>
+                    <p>Hathagala Purana Rajamaha Viharaya is a historic Buddhist temple in Sri Lanka’s Southern Province, located between Hungama and Nonagama on the Matara-Hambantota road.</p>
+                    <a href="https://maps.app.goo.gl/cY4BSmgaBBF2NHvy6" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwer9BYa8zRF67948YWI7kJM6zjccY0UKxgb7YT4SVkRz4HfBy4TdFRgGnt7VslPKPkNbJUg1EgaTp33q5Hab-KdyfLJ_glQefOYjqPqj_Z8oP8YndFyoTcfQX8fhuBD95n6QO3HW0Q=w408-h306-k-no?auto=format&fit=crop&w=600" alt="Mulgirigala Raja Maha Viharaya">
+                <div class="card-content">
+                    <h3>Mulgirigala Raja Maha Viharaya</h3>
+                    <p>Mulkirigala Raja Maha Vihara is an ancient Buddhist temple in Mulkirigala, Sri Lanka.</p>
+                    <a href="https://maps.app.goo.gl/hZHr11EKxbQN3uxKA" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://i0.wp.com/amazinglanka.com/wp/wp-content/uploads/2016/06/panoramio-41675931.jpg?ssl=1?auto=format&fit=crop&w=600" alt="Kasagala Raja Maha Vihara">
+                <div class="card-content">
+                    <h3>Kasagala Raja Maha Vihara</h3>
+                    <p>The temple has been formally recognised by the Government as an archaeological site in Sri Lanka. The designation was declared on 6 June 2008 under the government Gazette number 1553.</p>
+                    <a href="https://maps.app.goo.gl/qMnWRme9qoLMNXer7" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://i0.wp.com/amazinglanka.com/wp/wp-content/uploads/2014/01/ambalanthota-079.jpg?ssl=1?auto=format&fit=crop&w=600" alt="Ramba Raja Maha Viharaya">
+                <div class="card-content">
+                    <h3>Ramba Raja Maha Viharaya</h3>
+                    <p>The rarely visited Ramba Vihara near Embilipitiya is the most important excavation site of southern Sri Lanka, it belonged to the ancient Maha Nagakula.</p>
+                    <a href="https://maps.app.goo.gl/5CQ7z93NLMmk6Bdo8" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweq6xU3udKrBbL1STYDD31dK-U4d6vd4CpOR2XyTdXCneENNjCD9WkZ0SsuGSUVS7zAHFZrNQfQnZ4g6nOz5eRC9-jI2Otq3fzK27Ei6b4woLW1eeRjqsunP0Tq49yjRI0LpZvtX=w426-h240-k-no?auto=format&fit=crop&w=600" alt="Godakawela, Mahinda Maha Viharaya">
+                <div class="card-content">
+                    <h3>Godakawela, Mahinda Maha Viharaya</h3>
+                    <p>Godakawela Sri Mahinda Purana Viharaya is an ancient temple with a Tampita Viharaya built during the era of the Kandyan kingdom.</p>
+                    <a href="https://maps.app.goo.gl/DtgtU2BLLAX3zWXP7" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://i0.wp.com/amazinglanka.com/wp/wp-content/uploads/2013/12/z_p-26-Safe-01.jpg?strip=info&w=374&ssl=1?auto=format&fit=crop&w=600" alt="Kottibulwala Raja Maha Viharaya">
+                <div class="card-content">
+                    <h3>Kottibulwala Raja Maha Viharaya</h3>
+                    <p>Kottimbulwala Raja Maha Viharaya is a Buddhist temple situated in Ratnapura District, Sri Lanka.</p>
+                    <a href="https://maps.app.goo.gl/imGC4CEKDosJpVW69" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweqK1kWfWa7ZMOPta8nrR1j-pb1CPsiDH4yrbZgQ-xZkBkkBKH5-qPkcSYxBhw-u1jiYcbwzCrHp6Zk0cah0z7j6yVNboaejy76TgW2HKGJKyhrdZzFOSBEigeGxWiOmIRK87q83Pw=w408-h306-k-no?auto=format&fit=crop&w=600" alt="Mahamevnawa Buddhist Monastery - Sooriyawewa">
+                <div class="card-content">
+                    <h3>Mahamevnawa Buddhist Monastery - Sooriyawewa</h3>
+                    <p>The Suriyawewa Mahamevnawa Meditation Monastery is a branch of the Mahamevnawa Buddhist Monastery network located in Sooriyawewa, Sri Lanka, dedicated to the study and practice of the original teachings of the Buddha.</p>
+                    <a href="https://maps.app.goo.gl/AZcdJ55162yGaTYM8" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweqYMJ9wBGYz6zUT4BZhlO6ECx9N7uLRk5O4yd-7XuSLdtxJkw1y6S_DKrc1XjxK1s8hGiMVQDdRdUY4CJi2WAQbG68__ZbasgyVASGP_ZttJYA8IYWLwpqa77ZJm86CNavEuGdYBg=w408-h544-k-no?auto=format&fit=crop&w=600" alt="Ranchamadama Proto Historic Settlement">
+                <div class="card-content">
+                    <h3>Ranchamadama Proto Historic Settlement</h3>
+                    <p>Ranchamadama is a remote village in the Kolonna area which unheard of by many until the early 2000s, when the Ranchamadama Vidyalaya dug its land for a foundation of a new building, and discovered some unusual clay artefacts which began the journey of discovering the Ranchamadama Prehistoric Burial Site.</p>
+                    <a href="https://maps.app.goo.gl/ALM15b8nNjvTnjuX9" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweoCruUWCqNUV81-Cy6-JJjehynFrA7XZqIIhPKl9GuXTRz_1lHM0Rn8qWq9hIWBMJSavbgSPG7js_juXcSOHt77BAHit8lkmSNMS2VQqMi4bvAgcIfahU7lc3gHUzg1ibxUbt7lbw=w408-h306-k-no?auto=format&fit=crop&w=600" alt="Uggal Aluthnuwara Kataragama Devalaya">
+                <div class="card-content">
+                    <h3>Uggal Aluthnuwara Kataragama Devalaya</h3>
+                    <p>Uggal Aluthnuwara Kataragama Devalaya is an ancient devalaya, situated in Uggal Aluthnuwara, Sri Lanka.</p>
+                    <a href="https://maps.app.goo.gl/NkZiCSRusJDZpuB49" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweo49IPqfZSbxLTpNBsXF1QAYRxYjDlqaFCKIbfca1MYr5PpGqe0wOtGjkSG54G0Xotk7oQONSJUNiIvHckyAxFs5jc1xumFV7-4vthXMA4NPE7NOrA1c7WsgHYgDwbXZY63QnJDFQ=w408-h306-k-no?auto=format&fit=crop&w=600" alt="Monastic Complex at Sandagiriya">
+                <div class="card-content">
+                    <h3>Monastic Complex at Sandagiriya</h3>
+                    <p>Sandagiriya, primarily known as the Sandagiri Stupa, is an ancient Buddhist monastic complex in Tissamaharama, Southern Sri Lanka.</p>
+                    <a href="https://maps.app.goo.gl/jrWAT8AczfeokTV37" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwepxyR_ub9lk8EUhMx4dLhNQUsj5wVxtQ26o4sEDx4W4cV1bt3vG3MKHO5_I7RcJPqcrct0zCqkhBCDAoig66992EERnKK-HKo5XIPjE9VvwPlSCQWcsiOLodO0lVs3RWDevhJNm=w408-h306-k-no?auto=format&fit=crop&w=600" alt="Balangoda Beligala Raja Maha Viharaya">
+                <div class="card-content">
+                    <h3>Balangoda Beligala Raja Maha Viharaya</h3>
+                    <p>The Beligala Rajamaha Viharaya at Balangoda is believed to be another achievement of King Vatta Gamini Abaya (aka King Walagamba) during the period of 103 BC to 89 BC. It is said that the king lived in this cave during his exile and lived on Oysters (Bellan) from a nearby stream.</p>
+                    <a href="https://maps.app.goo.gl/8igquLvdFdFuUij27" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwep2F5_Z_Hhcko20tvIakOlL9_uHiATNXr3RMQcbCIbjRg3keygsX-YRZEeRrmvLl6pZ923UsUjDJOnMBVnCfqYcxqzf6-tLkdwMCDSQ5Nq6_qRZtCGZKxL2ZlNduiIjA11I76pY=w408-h306-k-no?auto=format&fit=crop&w=600" alt="Ammaduwa Kataragama Dewalaya">
+                <div class="card-content">
+                    <h3>Ammaduwa Kataragama Dewalaya</h3>
+                    <p>Ammaduwa Devalaya is found on a small hillock to the left. This devalaya was established in 1452, during the reign of King Parakramabahu VI of Kotte kingdom.</p>
+                    <a href="https://maps.app.goo.gl/kejhHh2wBYBBvs3v9" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwepMV09mzP69QkzDuNVWHE_leHfXdLthL5WZnxFw7fvvck9qXoySHQg285wMcc9aQKw7xJCrZvexwbgl5vTtGte-eaniT9A9ZmEbsm6tPe1gkjfPUyK2uagcJjiy-RjYT80uG_D1=w408-h544-k-no?auto=format&fit=crop&w=600" alt="Koswetiya Sri Wimalaraya Pallebedda">
+                <div class="card-content">
+                    <h3>Koswetiya Sri Wimalaraya Pallebedda</h3>
+                    <p>Koswetiya Sri Wimalaraya Pallebedda is a Buddhist temple located in Sri Lanka. It is one of the 3071 Buddhist temples in Sri Lanka. Address of Koswetiya Sri Wimalaraya Pallebedda is Sri Lanka.</p>
+                    <a href="https://maps.app.goo.gl/44gJ1iuZV1ZLYWAz9" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwerLKL0ZrZ1SZ-tUYG8vZlsM0SmtVCRAMA-cOseGzxBZGGhGQIsXl8_je0U5UBtZ8KGM4PRrqqqFkpxhtAQRZr2VrqQ8uA3vrRmbtAfioOmcu4fhliMpHtuTekr-cGPpJjBkiIHLdg=w408-h544-k-no?auto=format&fit=crop&w=600" alt="Kande Purana Rajamaha Viharaya">
+                <div class="card-content">
+                    <h3>Kande Purana Rajamaha Viharaya</h3>
+                    <p>Opanayaka Kande Viharaya, located along the Balangoda road in the Ratnapura district, approximately 130 kilometres from the 130th milepost, lies a hidden gem that whispers tales of ancient Sri Lanka's spiritual and cultural fabric.</p>
+                    <a href="https://maps.app.goo.gl/n3mY1PcEJ1cmqmwC7" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweqtBaywDqI0tSXDXRjnWPbBz__bvH7PgGk_x3eBR11xKny1hgoFkdRaRaPntv5zMEbv2A6eBUxIx3EDUfJ3S6_YtvF3j25g8LJv_v82DvtxTYl9m4TEJ8nlUF0KNPh0YSCKOZOe1w=w408-h306-k-no?auto=format&fit=crop&w=600" alt="Balangoda Bolthumbe Saman Devalaya">
+                <div class="card-content">
+                    <h3>Balangoda Bolthumbe Saman Devalaya</h3>
+                    <p>This historic Bolthumbe Saman Devalaya can be reached by travelling 12.2 km on the Balangoda – Bogawanthalawa road and taking the Bolthumbe Devala Road.</p>
+                    <a href="https://maps.app.goo.gl/wZP9JyQaKCEU92pg7" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweodNKaGiX7cMjfFEB6GGI_FW0I0pZkOFho_XcKBQlw6KToRgXjr7uGZs8aCoLixZuYZkZUGyBrpSJH0MsSguYe_UwZEwAqTY9BDKgTvGp2UJfBKemtGJyeCUx-Lsw8nL3zVvngBeA=w408-h306-k-no?auto=format&fit=crop&w=600" alt="Hambanthota Yahangala Ancient Raja Maha Viharaya">
+                <div class="card-content">
+                    <h3>Hambanthota Yahangala Ancient Raja Maha Viharaya</h3>
+                    <p>The Yahangala Ancient Raja Maha Viharaya is an ancient Buddhist temple located in the village of Bandagiriya within the Hambantota District of Sri Lanka.</p>
+                    <a href="https://maps.app.goo.gl/VKQVwssiSLxMvyfr6" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://i0.wp.com/amazinglanka.com/wp/wp-content/uploads/2016/04/hambanthota-018.jpg?w=640&ssl=1?auto=format&fit=crop&w=600" alt="Nedigamwila Wilpita Rajamaha Viharaya in Hambanthota">
+                <div class="card-content">
+                    <h3>Nedigamwila Wilpita Rajamaha Viharaya in Hambanthota</h3>
+                    <p>Nedigamwila Wilpita Rajamaha Viharaya is located in Ambalanthota  District Secretariat Division and can be reached traversing 8 km along the Tissamarama – Kadingama road. According to the chronicle Dhatuvamsa the frontal bone relic of the Buddha is enshrined in this Dagoba.</p>
+                    <a href="https://maps.app.goo.gl/mEBU97za3HBXfYCv8" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweql5TQUVskk5NwqFxE3Tj6l8sCvKxZChoyXZ7vgG46JJcX1quI4P4MLjNXrz0opURdhgRISHQREE82evFmCRC8hNMXVpq4IsSY_p_DXskOmTPSsTRCiYXxt_KNFpJxMuFuolI6yUQ=w408-h306-k-no?auto=format&fit=crop&w=600" alt="Hambantota Padikemgala Raja Maha Viharaya">
+                <div class="card-content">
+                    <h3>Hambantota Padikemgala Raja Maha Viharaya</h3>
+                    <p>The Hambantota Padikemgala Raja Maha Viharaya is an ancient, historically significant Buddhist temple nestled in the forest near Hambantota, known for its unique stone architecture, including intricate retaining walls with sculpted friezesand lion-head water spouts, offering a glimpse into early Sri Lankan monastic life and archaeology, a rare find in the Walawe basin area. </p>
+                    <a href="https://maps.app.goo.gl/yNnfDqSCXVAZ6bXj7" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweoH-qmkYavIs2n12XKmn5siinfH7Bb36C_5wkrFOC5hf4FE51nB6rZ5I8M-i4QK7EAG6ESHH5Teq-8CG-eVBWC7RFXcZ_Ad26TGMjGrO9RbwBf7jPGvoaarSR_qMf0z8qaBMj95=w408-h544-k-no?auto=format&fit=crop&w=600" alt="Gotha Pabbatha Raja Maha Viharaya">
+                <div class="card-content">
+                    <h3>Gotha Pabbatha Raja Maha Viharaya</h3>
+                    <p>Gotha Pabbatha Rajamaha Viharaya stands on a rocky outcrop near the mouth of the Walawe River in Godawaya, a small fishing village located between Ambalantota and Hambantota. </p>
+                    <a href="https://maps.app.goo.gl/6TvZhSL1ueCdEP7A7" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwerOpypPP9uqkiF748DBqcsJEzP8GrF698l48aPrCVkMBeO6YZOYMJX3bDLJb9oTCxsm7bDVZMd34chmsrOCvuXtEVhcfJbBqw1D3ZoJ7QIJkK-Pe9lMasJvwhkn7rO1AKBKAmN4=w408-h306-k-no?auto=format&fit=crop&w=600" alt="Ummangala Raja Maha Viharaya">
+                <div class="card-content">
+                    <h3>Ummangala Raja Maha Viharaya</h3>
+                    <p>Umangala Owagiri Rajamaha Viharaya an Ancient Buddhist Temple in Hakmana Sri Lanka.</p>
+                    <a href="https://maps.app.goo.gl/FE8yGQ3G1H4K9YZb9" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweqblEZra8NXngvTTL6XyUDTgYD0yH3TBjOkRFzxS9Je5f6qP0Y88ZTcrPZX8csbq82PpyDQxx66EBzrfhj5l8VVO7H5rjVS2sRSGd4xCvIU7mVznJNPnjw59g2Oi4JP_DiQZGU=w408-h306-k-no?auto=format&fit=crop&w=600" alt="Martello Tower">
+                <div class="card-content">
+                    <h3>Martello Tower</h3>
+                    <p>The tower was built between 1804 and 1806 to protect the harbour and settlement at Hambantota, following an unsuccessful attack by Kandyan insurgents in 1803.</p>
+                    <a href="https://maps.app.goo.gl/DUzL4pDtnbLa9pCY8" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://i0.wp.com/amazinglanka.com/wp/wp-content/uploads/2016/04/12227629_10206829829278952_2915318017552258791_n.jpg?auto=format&fit=crop&w=600" alt="Cemetery of Andare Adikaram">
+                <div class="card-content">
+                    <h3>Cemetery of Andare Adikaram</h3>
+                    <p>Explore the serene Cemetery of Andare Adikaram in Hambantota, a historical site that reflects the cultural richness and tranquility of Sri Lanka.</p>
+                    <a href="https://maps.app.goo.gl/w3LNNxGFPYKCYjYc8" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweqHi3LZ1KeQFjClHVaJ5gyTcUXqzhr1gROUKPhrEkSLh53Sa311NvaqAv2tNml718V9x9txoyuGo39iBkyA7mtPuJgSwIQ9nW1rhWpNk4tj4B-xxyolWhegi5yAKLQnW_Rgmuaq3lxE3ruy=w408-h374-k-no?auto=format&fit=crop&w=600" alt="Yatala Stupa">
+                <div class="card-content">
+                    <h3>Yatala Stupa</h3>
+                    <p>Yatala Vehera is an ancient Buddhist stupa dating back to the 3rd Century B.C, located in Deberawewa - Thissamaharama in Hambantota District of Sri Lanka.</p>
+                    <a href="https://maps.app.goo.gl/Np317KaVp4D3UXq17" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwepc80_GNxkmBjEVldMs1XXK3zefvUh91P6A7Jsouq2zhcxWE1sSGMnmsh71cllXe5-cEOGqijTS9FfddsU5MaL-fHp7rcMda4fipjfo1vqevUMHiKDH66msakctkTACWMkKr6zBlg=w408-h408-k-no?auto=format&fit=crop&w=600" alt="Karadulena Buddhist Monastery">
+                <div class="card-content">
+                    <h3>Karadulena Buddhist Monastery</h3>
+                    <p>Karandulena Aranya Senasanaya is situated nearby to the Buddhist temple Madunagala Aranya Senasanaya, as well as near the coniferous forest Madunagala Sanctuary.</p>
+                    <a href="https://maps.app.goo.gl/8qTiULFPMSGV2teM6" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/1/17/Naigala_Raja_Maha_Vihara_1.jpg?auto=format&fit=crop&w=600" alt="Naigala Raja maha Viharaya">
+                <div class="card-content">
+                    <h3>Naigala Raja maha Viharaya</h3>
+                    <p>Naigala Rajamaha Viharaya is an ancient Buddhist temple situated in Weeraketiya, Hambantota District, Sri Lanka.</p>
+                    <a href="https://maps.app.goo.gl/xtN3FVvpHpo6fc7L6" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwepZIOU5zf4GmLxvfav51-SdTbx1UZGkeI5DwEE6MDiFkOrzyYwo7FYVnHRcpbUBEv2HQQ7g9ahlQTqjVbjEIdD5NvjweBQ78NB7J_ESneXPHINRYu0d1onJ0-mc9550a2eTbHiv=w408-h305-k-no?auto=format&fit=crop&w=600" alt="Bandagiriya Rajamaha Viharaya">
+                <div class="card-content">
+                    <h3>Bandagiriya Rajamaha Viharaya</h3>
+                    <p>Bandagiriya forms the highest point in Hambantota District. Located at its summit is the ancient Bandagiriya Vihara.</p>
+                    <a href="https://maps.app.goo.gl/gAHkZ9j6PPQTq9eR8" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+	<div class="card" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweoEFOOwfWoRPQmcK66ND5BlraaHnfbtARa_GuaPmoYNHlsP1v6MWliBglVSPRaklmuG2jfqlzOiXbOS8PY95GM3ZV24JVIisdRFUPMbk8-H7DqRtpVNV8M3QFjQFfbGV9Xiiio5=w408-h306-k-no?auto=format&fit=crop&w=600" alt="Katuwana Dutch Fort">
+                <div class="card-content">
+                    <h3>Katuwana Dutch Fort</h3>
+                    <p>Katuwana Fort, is an inland fort constructed by the Dutch in 1646. The Dutch generally built forts along the coastal areas to protect strategic harbours and anchorages from other colonial forces, such as the Portuguese.</p>
+                    <a href="https://maps.app.goo.gl/Csk436wF2mkZQKLh7" target="_blank" class="btn-map">📍 Get Directions</a>
+                </div>
+            </div>
+    </section>
+
+    <section id="booking" class="booking-section" data-aos="zoom-in">
+        <div class="section-title">
+            <h2>Book Your Paradise Stay</h2>
+            <p style="color: #ddd;">Let us help you plan your perfect trip</p>
+        </div>
+        <form id="contactForm">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <select required>
+                <option value="">Select Activity</option>
+                <option value="safari">Elephant Safari Tour</option>
+                <option value="sightseeing">Reservoir Sightseeing</option>
+                <option value="cultural">Cultural & Heritage Tour</option>
+            </select>
+            <input type="date" required>
+            <textarea placeholder="Message or Special Requests..." class="full-width" rows="5"></textarea>
+            <button type="submit" class="btn full-width">Send Inquiry</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 <b>Walawa Tourist Paradise</b>. All Rights Reserved.<br>Visit Sri Lanka - The Wonder of Asia.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Welcome to Paradise! Your inquiry has been sent successfully.');
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
